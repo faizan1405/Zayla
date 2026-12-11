@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+  --font-script: var(--font-great-vibes), cursive;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ivory: #FAF6EE;
+  --color-champagne: #F3EAD8;
+  --color-gold: #C9A24D;
+  --color-gold-light: #E5C158;
+  --color-gold-dark: #9E7B2F;
+  --color-charcoal: #1C1917;
+  --color-espresso: #2D2620;
+
+  --color-emerald-deep: #063B27;
+  --color-emerald-rich: #0A4D33;
+  --color-emerald-soft: #136B49;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FAF6EE;
+  color: #1C1917;
+  font-family: var(--font-jost), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #9E7B2F 0%, #D4AF37 45%, #F3D98B 70%, #B88E35 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-shimmer-bg {
+  background: linear-gradient(135deg, #B88E35 0%, #D4AF37 50%, #9E7B2F 100%);
+}
+
+.emerald-marble-bg {
+  background: radial-gradient(circle at 20% 20%, #0E6142 0%, #063B27 55%, #032216 100%);
 }
