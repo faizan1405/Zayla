@@ -10,14 +10,12 @@ export default function CinematicHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [progress, setProgress] = useState(0);
   const [activeBanner, setActiveBanner] = useState<0 | 1>(0);
+  const [spinCount, setSpinCount] = useState(0);
 
-  // Auto-scroll between 2 Hero Banners every 4.5s
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveBanner((prev) => (prev === 0 ? 1 : 0));
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
+  const switchBanner = (next?: 0 | 1) => {
+    setActiveBanner((prev) => (next !== undefined ? next : prev === 0 ? 1 : 0));
+    setSpinCount((c) => c + 1);
+  };
 
   // Scroll progress tracker
   useEffect(() => {
@@ -205,9 +203,15 @@ export default function CinematicHero() {
             {/* Center: Clear Space for Centerpiece Perfume / Watch */}
             <div className="hidden lg:block lg:col-span-3" />
 
-            {/* Right: Zayla Card View (matched to active banner, 360 spin on hover) */}
+            {/* Right: Zayla Card View (matched to active banner, 360 spin on hover & arrow click) */}
             <div className="hidden lg:flex lg:col-span-4 justify-end [perspective:1200px]">
-              <div className="relative w-72 overflow-hidden rounded-3xl border border-[#D4AF37]/50 bg-[#070605]/75 shadow-[0_25px_60px_-15px_rgba(212,175,55,0.35)] backdrop-blur-md transition-transform duration-700 ease-in-out hover:[transform:rotateY(360deg)]">
+              <div
+                className="relative w-72 overflow-hidden rounded-3xl border border-[#D4AF37]/60 bg-[#070605]/80 shadow-[0_25px_70px_-15px_rgba(212,175,55,0.45)] backdrop-blur-md transition-all duration-700 ease-in-out hover:[transform:rotateY(360deg)]"
+                style={{ transform: `rotateY(${spinCount * 360}deg)` }}
+              >
+                <span className="absolute top-3 right-3 z-10 rounded-full border border-[#D4AF37]/50 bg-[#070605]/80 px-2.5 py-0.5 text-[9px] font-semibold tracking-[0.2em] text-[#E5C158] uppercase backdrop-blur-xs">
+                  0{activeBanner + 1} / 02
+                </span>
                 <img
                   src={
                     activeBanner === 0
@@ -215,13 +219,13 @@ export default function CinematicHero() {
                       : "/images/seller/splash_image.jpeg"
                   }
                   alt="Zayla Showcase Card"
-                  className="h-80 w-full object-cover object-top"
+                  className="h-80 w-full object-cover object-top transition-all duration-700"
                 />
-                <div className="border-t border-[#D4AF37]/30 bg-[#070605]/85 p-4 text-left">
+                <div className="border-t border-[#D4AF37]/35 bg-gradient-to-b from-[#070605]/90 to-[#0D0B09] p-4 text-left">
                   <p className="font-script text-xl text-[#E5C158]">
                     {activeBanner === 0 ? "The Zayla Lifestyle" : "Zayla Horology"}
                   </p>
-                  <p className="text-[10px] tracking-[0.22em] text-white/75 uppercase">
+                  <p className="text-[10px] tracking-[0.22em] text-white/80 uppercase">
                     {activeBanner === 0
                       ? "Shopping · Hotels · Cinema · Travel"
                       : "Swiss Tourbillon · Limited Edition"}
@@ -269,7 +273,7 @@ export default function CinematicHero() {
         {/* Left / Right Manual Banner Arrows */}
         <button
           type="button"
-          onClick={() => setActiveBanner((prev) => (prev === 0 ? 1 : 0))}
+          onClick={() => switchBanner()}
           aria-label="Previous banner"
           className="absolute top-1/2 left-4 z-20 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-[#D4AF37]/45 bg-[#070605]/60 text-[#E5C158] backdrop-blur-xs transition-all hover:scale-105 hover:border-[#E5C158] hover:bg-[#063B27]/80 sm:left-8"
         >
@@ -278,7 +282,7 @@ export default function CinematicHero() {
 
         <button
           type="button"
-          onClick={() => setActiveBanner((prev) => (prev === 0 ? 1 : 0))}
+          onClick={() => switchBanner()}
           aria-label="Next banner"
           className="absolute top-1/2 right-4 z-20 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-[#D4AF37]/45 bg-[#070605]/60 text-[#E5C158] backdrop-blur-xs transition-all hover:scale-105 hover:border-[#E5C158] hover:bg-[#063B27]/80 sm:right-8"
         >
@@ -291,7 +295,7 @@ export default function CinematicHero() {
             <button
               key={idx}
               type="button"
-              onClick={() => setActiveBanner(idx as 0 | 1)}
+              onClick={() => switchBanner(idx as 0 | 1)}
               aria-label={`Show banner ${idx + 1}`}
               className={`h-2 rounded-full transition-all duration-300 ${
                 activeBanner === idx

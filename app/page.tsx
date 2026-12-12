@@ -75,6 +75,92 @@ export default function Home() {
           </Reveal>
         </section>
 
+        {/* Shop by Category */}
+        <section className="border-t border-[#C9A24D]/20 bg-[#F3EAD8]/45 py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal variant="text">
+              <p className="text-xs font-semibold tracking-[0.25em] text-[#9E7B2F] uppercase">
+                Explore Worlds
+              </p>
+              <WordReveal
+                text="Curated Maisons"
+                as="h2"
+                className="mt-1 font-serif text-3xl font-bold text-[#1C1917] sm:text-4xl"
+              />
+            </Reveal>
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { name: "Fashion", title: "Couture & Fashion", img: "/images/products/item-1.jpeg" },
+                { name: "Watches", title: "Swiss Horology", img: "/images/products/item-3.jpeg" },
+                { name: "Fragrances", title: "Rare Parfums", img: "/images/products/item-5.jpeg" },
+                { name: "Lifestyle", title: "VIP Lifestyle", img: "/images/products/item-8.jpeg" },
+              ].map((cat, i) => (
+                <Reveal key={cat.name} variant="photo" delay={i * 90}>
+                  <Link
+                    href={`/shop?category=${cat.name}`}
+                    className="group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-[#C9A24D]/30 shadow-md"
+                  >
+                    <img
+                      src={cat.img}
+                      alt={cat.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1C1917]/85 via-[#1C1917]/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                      <p className="text-[10px] tracking-[0.25em] text-[#E5C158] uppercase">
+                        Explore
+                      </p>
+                      <h3 className="mt-0.5 font-serif text-xl font-semibold">
+                        {cat.title}
+                      </h3>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Zayla Lifestyle Pillars */}
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <Reveal variant="text">
+            <div className="text-center max-w-2xl mx-auto">
+              <p className="text-xs font-semibold tracking-[0.25em] text-[#9E7B2F] uppercase">
+                The Zayla Ecosystem
+              </p>
+              <WordReveal
+                text="More Than Just Shopping"
+                as="h2"
+                className="mt-1 font-serif text-3xl font-bold text-[#1C1917] sm:text-4xl"
+              />
+            </div>
+          </Reveal>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "Luxury Shopping", desc: "Authenticated couture, watches & fine fragrances delivered in 24h." },
+              { title: "5-Star Hotels", desc: "Priority suite upgrades and private partner resort privileges." },
+              { title: "Private Cinema", desc: "VIP lounge screenings and bespoke red-carpet experiences." },
+              { title: "Concierge Travel", desc: "Chauffeur transfers and curated global itineraries." },
+            ].map((pillar, i) => (
+              <Reveal key={pillar.title} variant="section" delay={i * 90}>
+                <div className="h-full rounded-2xl border border-[#C9A24D]/30 bg-white/75 p-6 shadow-xs transition-all hover:-translate-y-1 hover:border-[#C9A24D]">
+                  <span className="text-xs font-bold tracking-[0.2em] text-[#9E7B2F]">
+                    0{i + 1}
+                  </span>
+                  <h3 className="mt-3 font-serif text-xl font-semibold text-[#1C1917]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#6E6254]">
+                    {pillar.desc}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
         {/* Seller Portal Banner (Emerald Green Theme Preview) */}
         <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
           <Reveal variant="section">
