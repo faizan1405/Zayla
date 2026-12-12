@@ -71,8 +71,8 @@ export default function Home() {
             </div>
 
             {/* Hero Visual from Customer APK */}
-            <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border-2 border-[#C9A24D]/40 bg-[#F3EAD8] shadow-2xl">
+            <div className="lg:col-span-5 [perspective:1200px]">
+              <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border-2 border-[#C9A24D]/40 bg-[#F3EAD8] shadow-2xl transition-transform duration-700 ease-in-out hover:[transform:rotateY(360deg)]">
                 <img
                   src="/images/customer/splash_image.png"
                   alt="Zayla Luxury Shopping"
