@@ -9,6 +9,7 @@ export interface Product {
   reviews: number;
   badge?: string;
   image: string;
+  hoverImage?: string;
   description: string;
   seller: string;
 }
@@ -34,6 +35,7 @@ export const PRODUCTS: Product[] = [
     reviews: 128,
     badge: "Signature",
     image: "/images/customer/splash_image.png",
+    hoverImage: "/images/customer/palace.jpg",
     description:
       "Tailored champagne-ivory silk-blend trench coat with brushed gold hardware and hand-finished lapels.",
     seller: "Zayla Atelier Dubai",
@@ -48,6 +50,7 @@ export const PRODUCTS: Product[] = [
     reviews: 64,
     badge: "Limited",
     image: "/images/customer/podium.jpg",
+    hoverImage: "/images/seller/podium.jpg",
     description:
       "18k gold-plated brushed bezel, sapphire crystal glass, and automatic Swiss movement.",
     seller: "Valerius Horology",
@@ -63,6 +66,7 @@ export const PRODUCTS: Product[] = [
     reviews: 214,
     badge: "Bestseller",
     image: "/images/customer/palace.jpg",
+    hoverImage: "/images/customer/splash.jpg",
     description:
       "Warm saffron, aged Cambodian oud, and ambergris bottled in hand-cut crystal with a 24k gold cap.",
     seller: "Zayla Parfums",
@@ -76,6 +80,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviews: 89,
     image: "/images/customer/background.jpg",
+    hoverImage: "/images/seller/background.jpg",
     description:
       "Full-grain Italian calfskin travel duffle with suede lining and custom Zayla brass lock.",
     seller: "Zayla Atelier Dubai",
@@ -90,6 +95,7 @@ export const PRODUCTS: Product[] = [
     reviews: 47,
     badge: "New Arrival",
     image: "/images/seller/splash_image.jpeg",
+    hoverImage: "/images/customer/splash_image.png",
     description:
       "Floor-length evening silhouette with subtle gold thread embroidery along the neckline.",
     seller: "House of Noor",
@@ -104,6 +110,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviews: 53,
     image: "/images/seller/podium.jpg",
+    hoverImage: "/images/customer/podium.jpg",
     description:
       "Ultra-thin dress watch with mother-of-pearl dial and alligator-embossed leather strap.",
     seller: "Valerius Horology",
@@ -117,6 +124,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviews: 176,
     image: "/images/customer/splash.jpg",
+    hoverImage: "/images/customer/palace.jpg",
     description:
       "Damask rose petals layered over Madagascar vanilla and golden benzoin resin.",
     seller: "Zayla Parfums",
@@ -131,6 +139,7 @@ export const PRODUCTS: Product[] = [
     reviews: 31,
     badge: "Exclusive",
     image: "/images/seller/background.jpg",
+    hoverImage: "/images/customer/background.jpg",
     description:
       "Annual priority access to partner luxury hotels, private cinema lounges, and chauffeur transfers.",
     seller: "Zayla Concierge",

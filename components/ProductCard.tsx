@@ -8,13 +8,25 @@ export default function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-[#C9A24D]/25 bg-white/80 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A24D]/60 hover:shadow-xl">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-[#C9A24D]/25 bg-white/80 shadow-xs transition-all duration-500 ease-out hover:-translate-y-2 hover:border-[#C9A24D] hover:shadow-[0_20px_45px_-12px_rgba(201,162,77,0.38)]">
       <div className="relative aspect-[4/5] overflow-hidden bg-[#F3EAD8]">
         <img
           src={product.image}
           alt={product.name}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-110"
         />
+        {product.hoverImage && (
+          <img
+            src={product.hoverImage}
+            alt={`${product.name} alternate view`}
+            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
+          />
+        )}
+        {/* Hologram iridescent sweep */}
+        <div
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-tr from-transparent via-[#E5C158]/30 to-cyan-200/20 opacity-0 mix-blend-screen transition-all duration-700 ease-out group-hover:translate-x-full group-hover:opacity-100"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1C1917]/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         {product.badge && (
           <span className="absolute top-3 left-3 rounded-full bg-[#1C1917]/85 px-3 py-1 text-[10px] font-semibold tracking-[0.18em] text-[#E5C158] uppercase backdrop-blur-xs">
             {product.badge}

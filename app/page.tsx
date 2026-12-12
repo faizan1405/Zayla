@@ -2,13 +2,11 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
-import ProductCard from "@/components/ProductCard";
+import SignatureCarousel from "@/components/SignatureCarousel";
 import { PRODUCTS } from "@/lib/data";
 import { ArrowRight, Crown, Sparkles, ShieldCheck, Truck, Store } from "lucide-react";
 
 export default function Home() {
-  const featured = PRODUCTS.slice(0, 4);
-
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF6EE]">
       <Navbar />
@@ -140,11 +138,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          <SignatureCarousel products={PRODUCTS} />
         </section>
 
         {/* Seller Portal Banner (Emerald Green Theme Preview) */}
