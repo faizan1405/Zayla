@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import ProductCard from "@/components/ProductCard";
+import WordReveal from "@/components/WordReveal";
 import { CATEGORIES, PRODUCTS } from "@/lib/data";
 import { Search } from "lucide-react";
 
@@ -36,9 +37,11 @@ function ShopContent() {
         <p className="text-xs font-semibold tracking-[0.25em] text-[#9E7B2F] uppercase">
           Zayla Boutique
         </p>
-        <h1 className="mt-1 font-serif text-3xl font-bold text-[#1C1917] sm:text-4xl">
-          All Luxury Collections
-        </h1>
+        <WordReveal
+          text="All Luxury Collections"
+          as="h1"
+          className="mt-1 font-serif text-3xl font-bold text-[#1C1917] sm:text-4xl"
+        />
         <p className="mt-2 text-sm text-[#6E6254]">
           Discover authenticated couture, timepieces, fragrances, and VIP
           lifestyle passes.
