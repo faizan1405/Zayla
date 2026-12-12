@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Product } from "@/lib/data";
 import { useCart } from "@/context/CartContext";
 import { ShoppingBag, Star } from "lucide-react";
@@ -53,7 +54,9 @@ export default function ProductCard({ product }: { product: Product }) {
             </span>
           </div>
           <h3 className="mt-1 font-serif text-base font-semibold text-[#1C1917] line-clamp-1">
-            {product.name}
+            <Link href={`/shop/${product.id}`} className="hover:text-[#9E7B2F]">
+              {product.name}
+            </Link>
           </h3>
           <p className="mt-1 text-xs text-[#6E6254] line-clamp-2">
             {product.description}
@@ -71,12 +74,20 @@ export default function ProductCard({ product }: { product: Product }) {
               </span>
             )}
           </div>
-          <button
-            onClick={() => addToCart(product)}
-            className="text-xs font-semibold tracking-wider text-[#9E7B2F] uppercase hover:text-[#1C1917] md:hidden"
-          >
-            + Bag
-          </button>
+          <div className="flex items-center gap-3">
+            <Link
+              href={`/shop/${product.id}`}
+              className="text-[11px] font-semibold tracking-wider text-[#6E6254] uppercase hover:text-[#1C1917]"
+            >
+              View
+            </Link>
+            <button
+              onClick={() => addToCart(product)}
+              className="text-xs font-semibold tracking-wider text-[#9E7B2F] uppercase hover:text-[#1C1917] md:hidden"
+            >
+              + Bag
+            </button>
+          </div>
         </div>
       </div>
     </div>
