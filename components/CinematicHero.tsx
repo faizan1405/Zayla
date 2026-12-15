@@ -78,22 +78,25 @@ export default function CinematicHero() {
     <section
       className={`relative flex min-h-[82vh] items-center justify-center overflow-hidden border-b border-[#C9A24D]/25 transition-all duration-700 ${
         activeBanner === 0
-          ? "bg-gradient-to-b from-[#8ECDF5] via-[#BBE3FA] to-[#E6F4FD] text-[#1C1917]"
+          ? "bg-[#FAF6EE] text-[#1C1917]"
           : "emerald-marble-bg text-white"
       }`}
     >
       {/* Rich Royal Palace + Shopping Bags Backdrop */}
       <div
         className={`pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-700 ${
-          activeBanner === 0 ? "opacity-85" : "opacity-40 mix-blend-luminosity"
+          activeBanner === 0 ? "opacity-100" : "opacity-40 mix-blend-luminosity"
         }`}
         style={{
           backgroundImage:
             activeBanner === 0
-              ? "url('/images/zayla-royal-hero.jpg?v=2')"
+              ? "url('/images/zayla-exact-banner-hd.jpg')"
               : "url('/images/customer/podium.jpg')",
         }}
       />
+      {activeBanner === 0 && (
+        <div className="pointer-events-none absolute inset-0" />
+      )}
 
       {/* Subtle Golden Stardust */}
       <canvas
@@ -101,20 +104,56 @@ export default function CinematicHero() {
         className="pointer-events-none absolute inset-0 h-full w-full"
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[82vh] w-full max-w-5xl flex-col items-center justify-between px-4 py-8 text-center sm:px-6 lg:px-8">
+      {activeBanner === 0 ? (
+        <div className="relative z-10 mx-auto flex min-h-[82vh] w-full max-w-5xl flex-col items-center justify-end px-4 pb-8 text-center sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-3 rounded-full border border-[#F3D98B] bg-gradient-to-b from-[#F3D98B] via-[#D4AF37] to-[#B88E35] px-8 py-3 text-xs font-bold tracking-[0.2em] text-[#1C1917] uppercase shadow-[0_10px_30px_rgba(184,142,53,0.5)] transition-transform hover:scale-[1.03]"
+            >
+              <span>Shop Collection</span>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2D1F0D] text-white">
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+
+            <Link
+              href="/seller"
+              className="inline-flex items-center gap-2 rounded-full border border-[#C9A24D]/70 bg-gradient-to-b from-[#FAF6EE] to-[#EFE0C4] px-8 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#1C1917] uppercase shadow-sm transition-colors hover:brightness-105"
+            >
+              <Store className="h-4 w-4" />
+              Seller Portal
+            </Link>
+          </div>
+
+          <div className="mt-4 flex items-center justify-center gap-2.5">
+            {[0, 1].map((idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setActiveBanner(idx as 0 | 1)}
+                aria-label={`Show banner ${idx + 1}`}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  activeBanner === idx
+                    ? "w-8 bg-[#C9A24D]"
+                    : "w-2 bg-[#1C1917]/25 hover:bg-[#1C1917]/45"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="relative z-10 mx-auto flex min-h-[82vh] w-full max-w-5xl flex-col items-center justify-between px-4 py-8 text-center sm:px-6 lg:px-8">
         {/* Top Zone: Crown + Wordmark + Subtitle + 4 Circular Badges */}
         <div className="relative pt-1">
-          {activeBanner === 0 && (
-            <div className="pointer-events-none absolute -inset-x-20 -inset-y-6 rounded-full bg-radial from-white/80 via-white/40 to-transparent blur-2xl" />
-          )}
           <div className="relative">
-            {/* Regal Gold Crown */}
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full gold-shimmer-bg shadow-[0_6px_22px_rgba(184,142,53,0.5)]">
-              <Crown className="h-6 w-6 text-white" />
+            {/* Regal Gold Crown (no circle box, pure glowing gold) */}
+            <div className="mx-auto flex justify-center">
+              <Crown className="h-11 w-11 text-[#D4AF37] fill-[#F3D98B] drop-shadow-[0_4px_14px_rgba(184,142,53,0.65)]" />
             </div>
 
-            <h1 className="mt-2 font-serif font-bold text-6xl tracking-[0.2em] drop-shadow-[0_14px_35px_rgba(158,123,47,0.35)] sm:text-8xl lg:text-[8.5rem] leading-none">
-              {(activeBanner === 0 ? "ZAYLA" : "MIRLÉ").split("").map((char, i) => (
+            <h1 className="mt-1 font-serif font-bold text-6xl tracking-[0.18em] drop-shadow-[0_3px_0_#7A5614] sm:text-8xl lg:text-[8.5rem] leading-none">
+              {"MIRLÉ".split("").map((char, i) => (
                 <span
                   key={`${activeBanner}-${i}`}
                   style={{ transitionDelay: `${i * 120}ms` }}
@@ -129,18 +168,19 @@ export default function CinematicHero() {
               ))}
             </h1>
 
+            {/* Curved Gold Divider + Diamond */}
+            <div className="mx-auto mt-2 flex max-w-md items-center justify-center gap-3">
+              <span className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#C9A24D] to-[#9E7B2F]" />
+              <Gem className="h-3.5 w-3.5 text-[#B88E35] fill-[#F3D98B]" />
+              <span className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#C9A24D] to-[#9E7B2F]" />
+            </div>
+
             <WordReveal
               key={activeBanner}
-              text={
-                activeBanner === 0
-                  ? "Luxury shopping, delivered to your door."
-                  : "More than just shopping, it's a royal lifestyle."
-              }
-              highlightWord={activeBanner === 0 ? "delivered" : "royal"}
+              text="More than just shopping, it's a royal lifestyle."
+              highlightWord="royal"
               as="h2"
-              className={`mt-2 font-serif text-xl font-normal sm:text-3xl ${
-                activeBanner === 0 ? "text-[#1C1917]" : "text-white"
-              }`}
+              className="mt-2 font-serif text-xl font-normal text-white sm:text-3xl"
             />
 
             {/* 4 Circular Gold Icons with Vertical Dividers (matching exact reference) */}
@@ -160,11 +200,7 @@ export default function CinematicHero() {
                     <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A24D]/60 bg-gradient-to-b from-[#FAF6EE] to-[#EBD8B0] shadow-xs">
                       <Icon className="h-4 w-4 text-[#1C1917]" />
                     </div>
-                    <span
-                      className={`text-[10px] sm:text-[11px] font-medium leading-tight ${
-                        activeBanner === 0 ? "text-[#1C1917]" : "text-white/90"
-                      }`}
-                    >
+                    <span className="text-[10px] sm:text-[11px] font-medium leading-tight text-white/90">
                       {item.label}
                     </span>
                   </div>
@@ -192,11 +228,7 @@ export default function CinematicHero() {
 
             <Link
               href="/seller"
-              className={`inline-flex items-center gap-2 rounded-full border px-8 py-3.5 text-xs font-semibold tracking-[0.2em] uppercase shadow-sm transition-colors ${
-                activeBanner === 0
-                  ? "border-[#C9A24D]/70 bg-gradient-to-b from-[#FAF6EE] to-[#EFE0C4] text-[#1C1917] hover:brightness-105"
-                  : "border-[#D4AF37]/60 bg-[#042A1B]/85 text-[#E5C158] hover:bg-[#0A4D33]"
-              }`}
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#042A1B]/85 px-8 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#E5C158] uppercase shadow-sm transition-colors hover:bg-[#0A4D33]"
             >
               <Store className="h-4 w-4" />
               Seller Portal
@@ -220,7 +252,8 @@ export default function CinematicHero() {
             ))}
           </div>
         </div>
-      </div>
+        </div>
+      )}
 
       {/* Left / Right Arrows */}
       <button
