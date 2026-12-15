@@ -90,7 +90,7 @@ export default function CinematicHero() {
         style={{
           backgroundImage:
             activeBanner === 0
-              ? "url('/images/zayla-royal-hero.jpg')"
+              ? "url('/images/zayla-royal-hero.jpg?v=2')"
               : "url('/images/customer/podium.jpg')",
         }}
       />
@@ -101,18 +101,19 @@ export default function CinematicHero() {
         className="pointer-events-none absolute inset-0 h-full w-full"
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[82vh] w-full max-w-5xl flex-col items-center justify-between px-4 py-10 text-center sm:px-6 lg:px-8">
-        {/* Top Zone: Crown + Wordmark + Subtitle with Soft Readability Glow */}
-        <div className="relative pt-2">
+      <div className="relative z-10 mx-auto flex min-h-[82vh] w-full max-w-5xl flex-col items-center justify-between px-4 py-8 text-center sm:px-6 lg:px-8">
+        {/* Top Zone: Crown + Wordmark + Subtitle + 4 Circular Badges */}
+        <div className="relative pt-1">
           {activeBanner === 0 && (
-            <div className="pointer-events-none absolute -inset-x-16 -inset-y-6 rounded-full bg-radial from-white/75 via-white/35 to-transparent blur-2xl" />
+            <div className="pointer-events-none absolute -inset-x-20 -inset-y-6 rounded-full bg-radial from-white/80 via-white/40 to-transparent blur-2xl" />
           )}
           <div className="relative">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#C9A24D]/60 bg-white/85 shadow-[0_8px_25px_rgba(201,162,77,0.35)] backdrop-blur-xs">
-              <Crown className="h-6 w-6 text-[#B88E35]" />
+            {/* Regal Gold Crown */}
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full gold-shimmer-bg shadow-[0_6px_22px_rgba(184,142,53,0.5)]">
+              <Crown className="h-6 w-6 text-white" />
             </div>
 
-            <h1 className="mt-3 font-serif font-bold text-6xl tracking-[0.2em] drop-shadow-[0_14px_35px_rgba(158,123,47,0.35)] sm:text-8xl lg:text-[9rem] leading-none">
+            <h1 className="mt-2 font-serif font-bold text-6xl tracking-[0.2em] drop-shadow-[0_14px_35px_rgba(158,123,47,0.35)] sm:text-8xl lg:text-[8.5rem] leading-none">
               {(activeBanner === 0 ? "ZAYLA" : "MIRLÉ").split("").map((char, i) => (
                 <span
                   key={`${activeBanner}-${i}`}
@@ -137,58 +138,63 @@ export default function CinematicHero() {
               }
               highlightWord={activeBanner === 0 ? "delivered" : "royal"}
               as="h2"
-              className={`mt-3 font-serif text-xl font-normal sm:text-3xl ${
+              className={`mt-2 font-serif text-xl font-normal sm:text-3xl ${
                 activeBanner === 0 ? "text-[#1C1917]" : "text-white"
               }`}
             />
+
+            {/* 4 Circular Gold Icons with Vertical Dividers (matching exact reference) */}
+            <div className="mx-auto mt-5 flex max-w-xl items-center justify-center divide-x divide-[#C9A24D]/45">
+              {[
+                { icon: Gem, label: "Premium Products" },
+                { icon: ShieldCheck, label: "Secure Payments" },
+                { icon: Truck, label: "Fast Delivery" },
+                { icon: Globe, label: "Global Shopping" },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    className="flex flex-1 flex-col items-center gap-1.5 px-2 sm:px-4"
+                  >
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A24D]/60 bg-gradient-to-b from-[#FAF6EE] to-[#EBD8B0] shadow-xs">
+                      <Icon className="h-4 w-4 text-[#1C1917]" />
+                    </div>
+                    <span
+                      className={`text-[10px] sm:text-[11px] font-medium leading-tight ${
+                        activeBanner === 0 ? "text-[#1C1917]" : "text-white/90"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {/* Middle Clear Zone: Keeps Marble Podium & Shopping Bags 100% Visible */}
-        <div className="h-28 sm:h-40" />
+        {/* Middle Clear Zone: Keeps Marble Podium & Zayla Bags 100% Visible */}
+        <div className="h-32 sm:h-44" />
 
-        {/* Bottom Zone: 4 Feature Badges + Glossy CTAs + Dots */}
-        <div className="w-full">
-          <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
-            {[
-              { icon: Gem, label: "Premium Products" },
-              { icon: ShieldCheck, label: "Secure Payments" },
-              { icon: Truck, label: "Fast Delivery" },
-              { icon: Globe, label: "Global Shopping" },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className={`flex items-center justify-center gap-2 rounded-full border px-3 py-2 backdrop-blur-xs transition-transform hover:-translate-y-0.5 ${
-                    activeBanner === 0
-                      ? "border-[#C9A24D]/45 bg-white/80 text-[#1C1917]"
-                      : "border-[#D4AF37]/40 bg-[#042A1B]/80 text-white"
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5 text-[#9E7B2F] shrink-0" />
-                  <span className="text-[11px] font-semibold tracking-wide whitespace-nowrap">
-                    {item.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
+        {/* Bottom Zone: Glossy Gold Shop Pill + Champagne Seller Pill + Dots */}
+        <div className="w-full pb-2">
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2.5 rounded-full gold-shimmer-bg px-9 py-3.5 text-xs font-bold tracking-[0.22em] text-white uppercase shadow-[0_10px_30px_rgba(184,142,53,0.45)] transition-transform hover:scale-[1.03]"
+              className="inline-flex items-center gap-3 rounded-full border border-[#F3D98B] bg-gradient-to-b from-[#F3D98B] via-[#D4AF37] to-[#B88E35] px-8 py-3 text-xs font-bold tracking-[0.2em] text-[#1C1917] uppercase shadow-[0_10px_30px_rgba(184,142,53,0.5)] transition-transform hover:scale-[1.03]"
             >
-              Shop Collection
-              <ArrowRight className="h-4 w-4" />
+              <span>Shop Collection</span>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2D1F0D] text-white">
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
             </Link>
 
             <Link
               href="/seller"
-              className={`inline-flex items-center gap-2 rounded-full border px-8 py-3.5 text-xs font-semibold tracking-[0.22em] uppercase shadow-sm transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-full border px-8 py-3.5 text-xs font-semibold tracking-[0.2em] uppercase shadow-sm transition-colors ${
                 activeBanner === 0
-                  ? "border-[#C9A24D]/60 bg-white/85 text-[#1C1917] hover:bg-white"
+                  ? "border-[#C9A24D]/70 bg-gradient-to-b from-[#FAF6EE] to-[#EFE0C4] text-[#1C1917] hover:brightness-105"
                   : "border-[#D4AF37]/60 bg-[#042A1B]/85 text-[#E5C158] hover:bg-[#0A4D33]"
               }`}
             >
@@ -198,7 +204,7 @@ export default function CinematicHero() {
           </div>
 
           {/* Banner Dots */}
-          <div className="mt-5 flex items-center justify-center gap-2.5">
+          <div className="mt-4 flex items-center justify-center gap-2.5">
             {[0, 1].map((idx) => (
               <button
                 key={idx}
