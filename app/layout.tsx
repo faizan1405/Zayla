@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Jost, Great_Vibes } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
+import GoldCursor from "@/components/GoldCursor";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -38,6 +39,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${jost.variable} ${greatVibes.variable}`}
     >
       <body className="antialiased selection:bg-[#C9A24D]/25 selection:text-[#1C1917]">
+        <GoldCursor />
         <CartProvider>{children}</CartProvider>
       </body>
     </html>
