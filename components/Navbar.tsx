@@ -1,13 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { Crown, ShoppingBag, Store, Menu, X } from "lucide-react";
+import { Crown, ShoppingBag, Store, Menu, X, MapPin } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Navbar() {
   const { totalItems, setIsOpen } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [city, setCity] = useState("Dubai");
+  const [locating, setLocating] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("zayla_delivery_city");
+    if (saved) setCity(saved);
+  }, []);
+
+  const detectLocation = () => {
+    if (!navigator.geolocation) return;
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      () => {
+        setCity("Current Location");
+        localStorage.setItem("zayla_delivery_city", "Current Location");
+        setLocating(false);
+      },
+      () => setLocating(false),
+      { timeout: 5000 }
+    );
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#C9A24D]/25 bg-[#FAF6EE]/90 backdrop-blur-md">
@@ -57,6 +78,15 @@ export default function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={detectLocation}
+            title="Detect delivery location"
+            className="hidden items-center gap-1.5 rounded-full border border-[#C9A24D]/35 bg-white/75 px-3 py-1.5 text-[11px] font-medium text-[#1C1917] transition-colors hover:border-[#9E7B2F] lg:inline-flex"
+          >
+            <MapPin className="h-3.5 w-3.5 text-[#9E7B2F]" />
+            <span>{locating ? "Locating..." : city}</span>
+          </button>
           <Link
             href="/seller"
             className="hidden items-center gap-2 rounded-full border border-[#063B27]/30 bg-[#063B27] px-4 py-2 text-xs font-semibold tracking-wider text-[#E5C158] uppercase shadow-sm transition-all hover:bg-[#0A4D33] sm:inline-flex"
