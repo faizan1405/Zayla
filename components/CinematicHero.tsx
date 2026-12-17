@@ -64,16 +64,24 @@ export default function CinematicHero() {
           : "emerald-marble-bg text-white"
       }`}
     >
-      {/* Banner 1 (ZAYLA HD) & Banner 2 (MIRLÉ TURKEY HD) */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-700 opacity-100"
-        style={{
-          backgroundImage:
-            activeBanner === 0
-              ? "url('/images/zayla-exact-banner-hd.jpg')"
-              : "url('/images/mirle-exact-banner-hd.jpg')",
-        }}
-      />
+      {/* Banner 1 (ZAYLA HD) & Banner 2 (MIRLÉ TURKEY HD — Mobile 3:4 & Desktop 16:9) */}
+      {activeBanner === 0 ? (
+        <div
+          className="pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-700 opacity-100"
+          style={{ backgroundImage: "url('/images/zayla-exact-banner-hd.jpg')" }}
+        />
+      ) : (
+        <>
+          <div
+            className="pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-700 opacity-100 md:hidden"
+            style={{ backgroundImage: "url('/images/mirle-mobile-banner-hd.jpg')" }}
+          />
+          <div
+            className="pointer-events-none absolute inset-0 hidden bg-cover bg-center transition-opacity duration-700 opacity-100 md:block"
+            style={{ backgroundImage: "url('/images/mirle-exact-banner-hd.jpg')" }}
+          />
+        </>
+      )}
 
       {/* Subtle Golden Stardust */}
       <canvas
