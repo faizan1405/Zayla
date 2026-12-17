@@ -65,7 +65,7 @@ export default function SignatureCarousel({ products }: { products: Product[] })
         {products.map((product, idx) => (
           <div
             key={product.id}
-            className="w-[270px] shrink-0 sm:w-[295px] animate-[fadeUp_0.6s_ease-out_both]"
+            className="w-[78vw] max-w-[290px] shrink-0 sm:w-[280px] lg:w-[295px] animate-[fadeUp_0.6s_ease-out_both]"
             style={{ animationDelay: `${Math.min(idx * 80, 400)}ms` }}
           >
             <ProductCard product={product} />

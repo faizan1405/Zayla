@@ -128,6 +128,14 @@ export default function Navbar() {
             <Link href="/shop" onClick={() => setMobileOpen(false)} className="text-sm font-medium py-1">
               Collections
             </Link>
+            <button
+              type="button"
+              onClick={detectLocation}
+              className="inline-flex items-center gap-2 text-left text-sm font-medium text-[#9E7B2F] py-1"
+            >
+              <MapPin className="h-4 w-4" />
+              <span>{locating ? "Locating..." : `Deliver to: ${city}`}</span>
+            </button>
             <Link
               href="/seller"
               onClick={() => setMobileOpen(false)}
