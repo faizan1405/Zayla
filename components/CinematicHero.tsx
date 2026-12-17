@@ -58,7 +58,7 @@ export default function CinematicHero() {
 
   return (
     <section
-      className={`relative flex min-h-[56vh] sm:min-h-[70vh] lg:min-h-[84vh] items-center justify-center overflow-hidden border-b border-[#C9A24D]/25 transition-all duration-700 ${
+      className={`relative flex min-h-[260px] sm:min-h-[420px] lg:min-h-[84vh] items-center justify-center overflow-hidden border-b border-[#C9A24D]/25 transition-all duration-700 ${
         activeBanner === 0
           ? "bg-[#FAF6EE] text-[#1C1917]"
           : "emerald-marble-bg text-white"
@@ -66,7 +66,7 @@ export default function CinematicHero() {
     >
       {/* Banner 1 (ZAYLA HD) & Banner 2 (MIRLÉ TURKEY HD) */}
       <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-700 opacity-100"
+        className="pointer-events-none absolute inset-0 bg-contain bg-top bg-no-repeat lg:bg-cover lg:bg-center transition-opacity duration-700 opacity-100"
         style={{
           backgroundImage:
             activeBanner === 0
@@ -82,7 +82,7 @@ export default function CinematicHero() {
       />
 
       {/* Real Clickable CTAs & Banner Dots */}
-      <div className="relative z-10 mx-auto flex min-h-[56vh] sm:min-h-[70vh] lg:min-h-[84vh] w-full max-w-5xl flex-col items-center justify-end px-4 pb-5 sm:pb-8 text-center sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex min-h-[260px] sm:min-h-[420px] lg:min-h-[84vh] w-full max-w-5xl flex-col items-center justify-end px-4 pt-44 sm:pt-64 lg:pt-0 pb-4 sm:pb-8 text-center sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
           <Link
             href="/shop"
