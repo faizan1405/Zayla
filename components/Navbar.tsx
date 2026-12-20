@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Crown, ShoppingBag, Store, Menu, X, MapPin, Heart, Camera, Package } from "lucide-react";
+import { Crown, ShoppingBag, Store, Menu, X, MapPin, Heart, Camera, Package, User } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useState, useEffect } from "react";
 import { PRODUCTS } from "@/lib/data";
@@ -76,6 +76,12 @@ export default function Navbar() {
             className="text-sm font-medium tracking-wide text-[#1C1917] transition-colors hover:text-[#9E7B2F]"
           >
             Orders
+          </Link>
+          <Link
+            href="/account"
+            className="text-sm font-medium tracking-wide text-[#1C1917] transition-colors hover:text-[#9E7B2F]"
+          >
+            Account
           </Link>
         </nav>
 
@@ -163,6 +169,10 @@ export default function Navbar() {
             <Link href="/orders" onClick={() => setMobileOpen(false)} className="text-sm font-medium py-1 inline-flex items-center gap-2">
               <Package className="h-4 w-4 text-[#9E7B2F]" />
               My Orders
+            </Link>
+            <Link href="/account" onClick={() => setMobileOpen(false)} className="text-sm font-medium py-1 inline-flex items-center gap-2">
+              <User className="h-4 w-4 text-[#9E7B2F]" />
+              Account &amp; OTP
             </Link>
             <button
               type="button"

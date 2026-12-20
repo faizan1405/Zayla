@@ -26,6 +26,7 @@ import {
   FileCheck,
   MessageSquare,
   Boxes,
+  Users,
 } from "lucide-react";
 import { PRODUCTS, SELLER_ORDERS, SELLER_STATS, COUPONS, Product } from "@/lib/data";
 
@@ -34,6 +35,7 @@ type Tab =
   | "products"
   | "inventory"
   | "orders"
+  | "customers"
   | "discounts"
   | "analytics"
   | "payouts"
@@ -58,6 +60,7 @@ const INITIAL_PAYOUTS = [
 export default function SellerPortalPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "register">("login");
+  const [showForgotMsg, setShowForgotMsg] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("atelier@zayla.luxury");
   const [password, setPassword] = useState("zayla1234");
@@ -364,6 +367,24 @@ export default function SellerPortalPage() {
                 </div>
               </div>
 
+              {authMode === "login" && (
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setShowForgotMsg(true)}
+                    className="text-xs font-semibold text-[#E5C158] hover:underline"
+                  >
+                    Forgot Password?
+                  </button>
+                </div>
+              )}
+
+              {showForgotMsg && (
+                <p className="rounded-xl bg-[#0A4D33] px-3 py-2 text-xs text-[#E5C158]">
+                  Password reset instructions sent to {email}.
+                </p>
+              )}
+
               <button
                 type="submit"
                 className="mt-2 w-full rounded-full bg-[#D4AF37] py-3.5 text-xs font-bold tracking-[0.2em] text-[#063B27] uppercase shadow-lg transition-transform hover:scale-[1.01] hover:bg-[#E5C158]"
@@ -425,6 +446,7 @@ export default function SellerPortalPage() {
               { id: "products", label: `Products (${sellerProducts.length})`, icon: Package },
               { id: "inventory", label: "Inventory", icon: Boxes },
               { id: "orders", label: `Orders (${orders.length})`, icon: ShoppingCart },
+              { id: "customers", label: "Customers", icon: Users },
               { id: "discounts", label: "Discounts", icon: Tag },
               { id: "analytics", label: "Analytics", icon: BarChart3 },
               { id: "payouts", label: "Payouts", icon: Wallet },
@@ -885,8 +907,61 @@ export default function SellerPortalPage() {
             </div>
           )}
 
+          {activeTab === "customers" && (
+            <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#042A1B]/75 p-6">
+              <h1 className="font-serif text-2xl font-bold text-[#E5C158]">
+                Boutique Customers
+              </h1>
+              <div className="mt-5 overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-white/10 text-xs text-white/60 uppercase">
+                      <th className="pb-3">Customer</th>
+                      <th className="pb-3">Orders</th>
+                      <th className="pb-3">Total Spend</th>
+                      <th className="pb-3">Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/10">
+                    {[
+                      { name: "Aarav Mehta", orders: 4, spend: "₹1,42,500", tier: "VIP Gold" },
+                      { name: "Sana Khan", orders: 3, spend: "₹84,900", tier: "VIP Gold" },
+                      { name: "Rohan Kapoor", orders: 2, spend: "₹1,25,000", tier: "Royal" },
+                      { name: "Zoya Siddiqui", orders: 5, spend: "₹2,18,000", tier: "Royal" },
+                    ].map((c) => (
+                      <tr key={c.name}>
+                        <td className="py-3 font-medium text-white">{c.name}</td>
+                        <td className="py-3 text-white/80">{c.orders}</td>
+                        <td className="py-3 font-semibold text-[#E5C158]">{c.spend}</td>
+                        <td className="py-3">
+                          <span className="rounded-full bg-[#0A4D33] px-2.5 py-0.5 text-xs text-[#E5C158]">
+                            {c.tier}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
           {activeTab === "payouts" && (
             <div className="space-y-6">
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#042A1B]/75 p-5">
+                  <p className="text-xs text-white/65 uppercase">Gross Sales</p>
+                  <p className="mt-2 font-serif text-2xl font-bold text-white">₹1,61,111</p>
+                </div>
+                <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#042A1B]/75 p-5">
+                  <p className="text-xs text-white/65 uppercase">Zayla Commission (10%)</p>
+                  <p className="mt-2 font-serif text-2xl font-bold text-red-300">-₹16,111</p>
+                </div>
+                <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#042A1B]/75 p-5">
+                  <p className="text-xs text-white/65 uppercase">Net Seller Payable</p>
+                  <p className="mt-2 font-serif text-2xl font-bold text-[#E5C158]">₹1,45,000</p>
+                </div>
+              </div>
               <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#D4AF37]/30 bg-[#042A1B]/75 p-6 sm:flex-row sm:items-center">
                 <div>
                   <p className="text-xs tracking-wider text-white/65 uppercase">
