@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { Product } from "@/lib/data";
 import { useCart } from "@/context/CartContext";
-import { ShoppingBag, Star } from "lucide-react";
+import { ShoppingBag, Star, Heart } from "lucide-react";
 
 export default function ProductCard({ product }: { product: Product }) {
-  const { addToCart } = useCart();
+  const { addToCart, wishlist, toggleWishlist } = useCart();
+  const isWishlisted = wishlist.includes(product.id);
 
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-[#C9A24D]/25 bg-white/80 shadow-xs transition-all duration-500 ease-out hover:-translate-y-2 hover:border-[#C9A24D] hover:shadow-[0_20px_45px_-12px_rgba(201,162,77,0.38)]">
@@ -33,6 +34,18 @@ export default function ProductCard({ product }: { product: Product }) {
             {product.badge}
           </span>
         )}
+        <button
+          type="button"
+          onClick={() => toggleWishlist(product.id)}
+          aria-label="Toggle wishlist"
+          className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/85 shadow-sm backdrop-blur-xs transition-transform hover:scale-110"
+        >
+          <Heart
+            className={`h-4 w-4 ${
+              isWishlisted ? "fill-red-500 text-red-500" : "text-[#1C1917]"
+            }`}
+          />
+        </button>
         <button
           onClick={() => addToCart(product)}
           className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-[#1C1917]/90 px-4 py-2 text-xs font-semibold tracking-wider text-[#E5C158] uppercase opacity-0 shadow-lg backdrop-blur-xs transition-all duration-300 group-hover:opacity-100 hover:bg-[#9E7B2F] hover:text-white"

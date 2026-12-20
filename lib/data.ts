@@ -14,6 +14,25 @@ export interface Product {
   seller: string;
 }
 
+export interface ReelItem {
+  id: string;
+  title: string;
+  creator: string;
+  productId: string;
+  poster: string;
+  likes: number;
+  comments: { user: string; text: string }[];
+  tag: string;
+}
+
+export interface Coupon {
+  code: string;
+  discountPercent: number;
+  minOrder: number;
+  description: string;
+  active: boolean;
+}
+
 export const CATEGORIES = [
   { name: "All", count: 8 },
   { name: "Fashion", count: 2 },
@@ -144,6 +163,52 @@ export const PRODUCTS: Product[] = [
       "Annual priority access to partner luxury hotels, private cinema lounges, and chauffeur transfers.",
     seller: "Zayla Concierge",
   },
+];
+
+export const REELS: ReelItem[] = [
+  {
+    id: "reel-1",
+    title: "Mirlé Turkey — One Wash, Everyday Shine",
+    creator: "@mirleturkey",
+    productId: "zayla-03",
+    poster: "/images/products/item-1.jpeg",
+    likes: 1420,
+    tag: "Hair Ritual",
+    comments: [
+      { user: "Zoya S.", text: "The shine after one wash is unreal!" },
+      { user: "Aarav M.", text: "Ordered the full ritual combo." },
+    ],
+  },
+  {
+    id: "reel-2",
+    title: "Inside the Sovereign Chronograph 41mm",
+    creator: "@zaylaatelier",
+    productId: "zayla-02",
+    poster: "/images/products/item-3.jpeg",
+    likes: 980,
+    tag: "Swiss Horology",
+    comments: [
+      { user: "Rohan K.", text: "18k gold finish looks museum grade." },
+    ],
+  },
+  {
+    id: "reel-3",
+    title: "Evening Couture & Velvet Draping",
+    creator: "@houseofnoor",
+    productId: "zayla-05",
+    poster: "/images/products/item-9.jpeg",
+    likes: 2150,
+    tag: "Royal Couture",
+    comments: [
+      { user: "Sana K.", text: "Wore this to a Dubai gala — perfection!" },
+    ],
+  },
+];
+
+export const COUPONS: Coupon[] = [
+  { code: "ZAYLA10", discountPercent: 10, minOrder: 10000, description: "10% off on luxury orders above ₹10,000", active: true },
+  { code: "ROYAL20", discountPercent: 20, minOrder: 50000, description: "20% VIP discount on orders above ₹50,000", active: true },
+  { code: "MIRLE15", discountPercent: 15, minOrder: 5000, description: "15% off on Mirlé Turkey & Fragrances", active: true },
 ];
 
 export const SELLER_STATS = [

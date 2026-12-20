@@ -21,10 +21,25 @@ import {
   Search,
   Wallet,
   X,
+  BarChart3,
+  Tag,
+  FileCheck,
+  MessageSquare,
+  Boxes,
 } from "lucide-react";
-import { PRODUCTS, SELLER_ORDERS, SELLER_STATS, Product } from "@/lib/data";
+import { PRODUCTS, SELLER_ORDERS, SELLER_STATS, COUPONS, Product } from "@/lib/data";
 
-type Tab = "overview" | "products" | "orders" | "payouts" | "settings";
+type Tab =
+  | "overview"
+  | "products"
+  | "inventory"
+  | "orders"
+  | "discounts"
+  | "analytics"
+  | "payouts"
+  | "kyc"
+  | "reviews"
+  | "settings";
 
 interface SellerProduct extends Product {
   sku?: string;
@@ -63,6 +78,16 @@ export default function SellerPortalPage() {
   );
   const [orders, setOrders] = useState(SELLER_ORDERS);
   const [payouts, setPayouts] = useState(INITIAL_PAYOUTS);
+  const [discounts, setDiscounts] = useState(COUPONS);
+  const [newCouponCode, setNewCouponCode] = useState("");
+  const [newCouponPct, setNewCouponPct] = useState("15");
+  const [kycStatus, setKycStatus] = useState<"Pending" | "Submitted" | "Verified">("Verified");
+  const [kycDocName, setKycDocName] = useState("Trade_License_Zayla_Dubai.pdf");
+  const [sellerReviews, setSellerReviews] = useState([
+    { id: "rev-1", customer: "Aarav Mehta", product: "Aurelia Silk Trench Coat", rating: 5, text: "Exquisite silk finish and fast 24h delivery!", reply: "Thank you Aarav! Honored to serve you." },
+    { id: "rev-2", customer: "Sana Khan", product: "Oud Imperial Extrait 100ml", rating: 5, text: "Long-lasting royal fragrance.", reply: "" },
+  ]);
+  const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
 
   // Filters
   const [productSearch, setProductSearch] = useState("");
@@ -398,8 +423,13 @@ export default function SellerPortalPage() {
             {[
               { id: "overview", label: "Overview", icon: LayoutDashboard },
               { id: "products", label: `Products (${sellerProducts.length})`, icon: Package },
+              { id: "inventory", label: "Inventory", icon: Boxes },
               { id: "orders", label: `Orders (${orders.length})`, icon: ShoppingCart },
+              { id: "discounts", label: "Discounts", icon: Tag },
+              { id: "analytics", label: "Analytics", icon: BarChart3 },
               { id: "payouts", label: "Payouts", icon: Wallet },
+              { id: "kyc", label: "KYC Docs", icon: FileCheck },
+              { id: "reviews", label: "Reviews", icon: MessageSquare },
               { id: "settings", label: "Store Settings", icon: Settings },
             ].map((item) => {
               const Icon = item.icon;
@@ -545,6 +575,246 @@ export default function SellerPortalPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {activeTab === "inventory" && (
+            <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#042A1B]/75 p-6">
+              <h1 className="font-serif text-2xl font-bold text-[#E5C158]">
+                Inventory &amp; Stock Control
+              </h1>
+              <p className="mt-1 text-xs text-white/65">
+                Update live unit counts across your Zayla listings.
+              </p>
+              <div className="mt-5 space-y-3">
+                {sellerProducts.map((p) => (
+                  <div
+                    key={p.id}
+                    className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#063B27]/65 p-3.5"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <img src={p.image} alt={p.name} className="h-12 w-12 rounded-lg object-cover" />
+                      <div className="min-w-0">
+                        <p className="truncate font-serif text-sm font-semibold text-white">{p.name}</p>
+                        <p className="text-xs text-white/60">SKU: {p.sku || "ZYL"}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => {
+                          setSellerProducts((prev) =>
+                            prev.map((item) =>
+                              item.id === p.id ? { ...item, stock: Math.max(0, (item.stock ?? 10) - 1) } : item
+                            )
+                          );
+                        }}
+                        className="h-8 w-8 rounded-lg border border-[#D4AF37]/40 bg-[#042A1B] text-sm font-bold text-[#E5C158]"
+                      >
+                        -
+                      </button>
+                      <span className="w-10 text-center text-sm font-bold text-white">
+                        {p.stock ?? 10}
+                      </span>
+                      <button
+                        onClick={() => {
+                          setSellerProducts((prev) =>
+                            prev.map((item) =>
+                              item.id === p.id ? { ...item, stock: (item.stock ?? 10) + 1 } : item
+                            )
+                          );
+                        }}
+                        className="h-8 w-8 rounded-lg border border-[#D4AF37]/40 bg-[#042A1B] text-sm font-bold text-[#E5C158]"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === "discounts" && (
+            <div className="space-y-6">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!newCouponCode.trim()) return;
+                  setDiscounts((prev) => [
+                    {
+                      code: newCouponCode.trim().toUpperCase(),
+                      discountPercent: Number(newCouponPct) || 10,
+                      minOrder: 5000,
+                      description: "Seller promotional coupon",
+                      active: true,
+                    },
+                    ...prev,
+                  ]);
+                  notify(`Coupon ${newCouponCode.toUpperCase()} created.`);
+                  setNewCouponCode("");
+                }}
+                className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#D4AF37]/25 bg-[#042A1B]/75 p-5"
+              >
+                <input
+                  type="text"
+                  required
+                  value={newCouponCode}
+                  onChange={(e) => setNewCouponCode(e.target.value)}
+                  placeholder="Coupon Code (e.g. EID25)"
+                  className="flex-1 min-w-[180px] rounded-xl border border-[#D4AF37]/30 bg-[#063B27] px-4 py-2.5 text-sm text-white uppercase focus:outline-none"
+                />
+                <input
+                  type="number"
+                  required
+                  value={newCouponPct}
+                  onChange={(e) => setNewCouponPct(e.target.value)}
+                  placeholder="Discount %"
+                  className="w-28 rounded-xl border border-[#D4AF37]/30 bg-[#063B27] px-4 py-2.5 text-sm text-white focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="rounded-full bg-[#D4AF37] px-6 py-2.5 text-xs font-bold text-[#063B27] uppercase"
+                >
+                  Create Coupon
+                </button>
+              </form>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                {discounts.map((d) => (
+                  <div
+                    key={d.code}
+                    className="flex items-center justify-between rounded-2xl border border-[#D4AF37]/30 bg-[#042A1B]/75 p-5"
+                  >
+                    <div>
+                      <p className="font-serif text-xl font-bold text-[#E5C158]">{d.code}</p>
+                      <p className="text-xs text-white/70">{d.discountPercent}% OFF · {d.description}</p>
+                    </div>
+                    <button
+                      onClick={() =>
+                        setDiscounts((prev) =>
+                          prev.map((x) => (x.code === d.code ? { ...x, active: !x.active } : x))
+                        )
+                      }
+                      className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
+                        d.active ? "bg-[#0A4D33] text-[#E5C158]" : "bg-white/10 text-white/50"
+                      }`}
+                    >
+                      {d.active ? "Active" : "Paused"}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === "analytics" && (
+            <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#042A1B]/75 p-6">
+              <h1 className="font-serif text-2xl font-bold text-[#E5C158]">
+                Sales Analytics (Last 7 Days)
+              </h1>
+              <div className="mt-8 flex h-52 items-end gap-3 border-b border-white/10 pb-2">
+                {[
+                  { day: "Mon", val: 45, amt: "₹1.2L" },
+                  { day: "Tue", val: 68, amt: "₹1.9L" },
+                  { day: "Wed", val: 52, amt: "₹1.5L" },
+                  { day: "Thu", val: 84, amt: "₹2.4L" },
+                  { day: "Fri", val: 92, amt: "₹2.8L" },
+                  { day: "Sat", val: 100, amt: "₹3.1L" },
+                  { day: "Sun", val: 76, amt: "₹2.1L" },
+                ].map((bar) => (
+                  <div key={bar.day} className="flex flex-1 flex-col items-center gap-2">
+                    <span className="text-[10px] font-semibold text-[#E5C158]">{bar.amt}</span>
+                    <div
+                      className="w-full rounded-t-lg bg-gradient-to-t from-[#9E7B2F] to-[#E5C158]"
+                      style={{ height: `${bar.val}%` }}
+                    />
+                    <span className="text-xs text-white/70">{bar.day}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === "kyc" && (
+            <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#042A1B]/75 p-6 max-w-xl">
+              <div className="flex items-center justify-between">
+                <h1 className="font-serif text-2xl font-bold text-[#E5C158]">
+                  Seller KYC &amp; Verification
+                </h1>
+                <span className="rounded-full bg-[#0A4D33] border border-[#D4AF37]/40 px-3 py-1 text-xs font-semibold text-[#E5C158]">
+                  {kycStatus}
+                </span>
+              </div>
+              <p className="mt-2 text-sm text-white/70">
+                Current Document: <span className="font-semibold text-white">{kycDocName}</span>
+              </p>
+              <label className="mt-5 flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[#D4AF37]/45 bg-[#063B27]/60 p-6 cursor-pointer hover:border-[#E5C158]">
+                <FileCheck className="h-8 w-8 text-[#E5C158]" />
+                <span className="text-xs font-semibold text-[#E5C158]">
+                  Upload Updated Trade License / GST / Passport
+                </span>
+                <input
+                  type="file"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) {
+                      setKycDocName(f.name);
+                      setKycStatus("Submitted");
+                      notify("KYC document submitted for verification.");
+                    }
+                  }}
+                />
+              </label>
+            </div>
+          )}
+
+          {activeTab === "reviews" && (
+            <div className="space-y-4">
+              {sellerReviews.map((rev) => (
+                <div
+                  key={rev.id}
+                  className="rounded-2xl border border-[#D4AF37]/25 bg-[#042A1B]/75 p-5"
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="font-semibold text-white">
+                      {rev.customer} · <span className="text-[#E5C158]">{rev.product}</span>
+                    </p>
+                    <span className="text-xs font-bold text-[#E5C158]">{rev.rating} ★</span>
+                  </div>
+                  <p className="mt-2 text-sm text-white/80">{rev.text}</p>
+                  {rev.reply ? (
+                    <p className="mt-3 rounded-xl bg-[#063B27] px-3.5 py-2 text-xs text-[#E5C158]">
+                      Your Reply: {rev.reply}
+                    </p>
+                  ) : (
+                    <div className="mt-3 flex gap-2">
+                      <input
+                        type="text"
+                        value={replyDrafts[rev.id] || ""}
+                        onChange={(e) =>
+                          setReplyDrafts((prev) => ({ ...prev, [rev.id]: e.target.value }))
+                        }
+                        placeholder="Write a reply to customer..."
+                        className="flex-1 rounded-xl border border-[#D4AF37]/30 bg-[#063B27] px-3 py-2 text-xs text-white focus:outline-none"
+                      />
+                      <button
+                        onClick={() => {
+                          const txt = replyDrafts[rev.id]?.trim();
+                          if (!txt) return;
+                          setSellerReviews((prev) =>
+                            prev.map((r) => (r.id === rev.id ? { ...r, reply: txt } : r))
+                          );
+                          notify("Reply posted.");
+                        }}
+                        className="rounded-xl bg-[#D4AF37] px-4 py-2 text-xs font-bold text-[#063B27]"
+                      >
+                        Reply
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           )}
 

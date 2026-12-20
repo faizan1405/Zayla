@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { Crown, ShoppingBag, Store, Menu, X, MapPin } from "lucide-react";
+import { Crown, ShoppingBag, Store, Menu, X, MapPin, Heart, Camera, Package } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useState, useEffect } from "react";
+import { PRODUCTS } from "@/lib/data";
 
 export default function Navbar() {
-  const { totalItems, setIsOpen } = useCart();
+  const { totalItems, setIsOpen, wishlist } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [city, setCity] = useState("Dubai");
   const [locating, setLocating] = useState(false);
+  const [imageSearchOpen, setImageSearchOpen] = useState(false);
+  const [uploadedPreview, setUploadedPreview] = useState<string | null>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem("zayla_delivery_city");
@@ -63,21 +66,44 @@ export default function Navbar() {
             Collections
           </Link>
           <Link
-            href="/shop?category=Watches"
+            href="/reels"
             className="text-sm font-medium tracking-wide text-[#1C1917] transition-colors hover:text-[#9E7B2F]"
           >
-            Watches
+            Reels
           </Link>
           <Link
-            href="/shop?category=Fragrances"
+            href="/orders"
             className="text-sm font-medium tracking-wide text-[#1C1917] transition-colors hover:text-[#9E7B2F]"
           >
-            Fragrances
+            Orders
           </Link>
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => setImageSearchOpen(true)}
+            title="Visual Image Search"
+            aria-label="Visual Image Search"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A24D]/40 bg-white/80 text-[#9E7B2F] transition-colors hover:border-[#9E7B2F] hover:bg-[#F3EAD8]"
+          >
+            <Camera className="h-4 w-4" />
+          </button>
+
+          <Link
+            href="/wishlist"
+            aria-label="Wishlist"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A24D]/40 bg-white/80 text-[#1C1917] transition-colors hover:border-[#9E7B2F] hover:bg-[#F3EAD8]"
+          >
+            <Heart className="h-4 w-4" />
+            {wishlist.length > 0 && (
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
+                {wishlist.length}
+              </span>
+            )}
+          </Link>
+
           <button
             type="button"
             onClick={detectLocation}
@@ -128,6 +154,16 @@ export default function Navbar() {
             <Link href="/shop" onClick={() => setMobileOpen(false)} className="text-sm font-medium py-1">
               Collections
             </Link>
+            <Link href="/reels" onClick={() => setMobileOpen(false)} className="text-sm font-medium py-1">
+              Shoppable Reels
+            </Link>
+            <Link href="/wishlist" onClick={() => setMobileOpen(false)} className="text-sm font-medium py-1">
+              Wishlist ({wishlist.length})
+            </Link>
+            <Link href="/orders" onClick={() => setMobileOpen(false)} className="text-sm font-medium py-1 inline-flex items-center gap-2">
+              <Package className="h-4 w-4 text-[#9E7B2F]" />
+              My Orders
+            </Link>
             <button
               type="button"
               onClick={detectLocation}
@@ -144,6 +180,79 @@ export default function Navbar() {
               <Store className="h-3.5 w-3.5" />
               Seller Login
             </Link>
+          </div>
+        </div>
+      )}
+
+      {/* Visual Image Search Modal */}
+      {imageSearchOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg rounded-3xl border border-[#C9A24D]/40 bg-[#FAF6EE] p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#C9A24D]/20 pb-3">
+              <div className="flex items-center gap-2">
+                <Camera className="h-5 w-5 text-[#9E7B2F]" />
+                <h3 className="font-serif text-xl font-bold text-[#1C1917]">
+                  Visual Image Search
+                </h3>
+              </div>
+              <button
+                onClick={() => {
+                  setImageSearchOpen(false);
+                  setUploadedPreview(null);
+                }}
+                className="rounded-full p-1 text-[#6E6254] hover:bg-[#F3EAD8]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <label className="mt-4 flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#C9A24D]/50 bg-white/70 p-6 text-center cursor-pointer hover:border-[#9E7B2F]">
+              {uploadedPreview ? (
+                <img
+                  src={uploadedPreview}
+                  alt="Search preview"
+                  className="h-28 w-28 rounded-xl object-cover shadow"
+                />
+              ) : (
+                <Camera className="h-10 w-10 text-[#C9A24D]" />
+              )}
+              <span className="text-xs font-semibold text-[#9E7B2F]">
+                {uploadedPreview ? "Change Photo" : "Upload a photo to find matching luxury pieces"}
+              </span>
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) setUploadedPreview(URL.createObjectURL(f));
+                }}
+              />
+            </label>
+
+            {uploadedPreview && (
+              <div className="mt-5">
+                <p className="text-xs font-semibold tracking-wider text-[#9E7B2F] uppercase">
+                  Closest Zayla Matches
+                </p>
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  {PRODUCTS.slice(0, 2).map((p) => (
+                    <Link
+                      key={p.id}
+                      href={`/shop/${p.id}`}
+                      onClick={() => setImageSearchOpen(false)}
+                      className="flex items-center gap-2.5 rounded-xl border border-[#C9A24D]/25 bg-white p-2 hover:border-[#9E7B2F]"
+                    >
+                      <img src={p.image} alt={p.name} className="h-12 w-12 rounded-lg object-cover" />
+                      <div className="min-w-0">
+                        <p className="truncate font-serif text-xs font-semibold text-[#1C1917]">{p.name}</p>
+                        <p className="text-xs font-bold text-[#9E7B2F]">₹{p.price.toLocaleString("en-IN")}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

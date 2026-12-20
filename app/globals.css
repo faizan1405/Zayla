@@ -26,7 +26,7 @@ body {
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #9E7B2F 0%, #D4AF37 45%, #F3D98B 70%, #B88E35 100%);
+  background: linear-gradient(180deg, #FFF3C4 0%, #D4AF37 38%, #8F681E 75%, #C9A24D 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
